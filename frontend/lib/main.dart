@@ -1,16 +1,11 @@
 import 'package:flutter/material.dart';
-
+import 'package:frontend/widgets/profile.dart';
+import 'package:frontend/shared.dart';
 void main(){
-  runApp(My());
+  runApp(MaterialApp(
+    home:Container(
+      color: SharedColors.whitegeneral,
+      child: Profile(),
+    )));
 }
 
-class My extends StatelessWidget{
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      home: Scaffold(
-        body: Container(child:Icon(Icons.person_2))
-      ),
-    );
-  }
-}

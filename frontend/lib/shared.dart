@@ -1,6 +1,6 @@
 import "package:flutter/material.dart";
 
-class Colors {
+class SharedColors {
    static const Color  red = Color(0xffa6192e);
    static const Color  redMore = Color.fromARGB(255, 138, 9, 28);
    static const Color  redless = Color(0xfffaf2f4);
