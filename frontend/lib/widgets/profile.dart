@@ -689,7 +689,7 @@ Widget get logout => SizedBox(height: 70,width: double.infinity,child:ElevatedBu
                                                            ) ,child: Row(mainAxisAlignment: MainAxisAlignment.center,
                                                            crossAxisAlignment: CrossAxisAlignment.center,
                                                             children: [Icon(Icons.logout_outlined,color:SharedColors.redMore),
-                                                            SizedBox(width: 20,),
+                                                            SizedBox(width: 25,),
                                                             Text('Logout ',style: TextStyle(color:SharedColors.redMore,
                                                            fontSize: 20,fontWeight: FontWeight(600)),),],))   
                                                            );
