@@ -43,6 +43,7 @@ class ProfileState extends State<Profile> {
 
   @override build(BuildContext context){
     return Scaffold(
+      backgroundColor: SharedColors.whitegeneral,
       body: ListView(
         scrollDirection: Axis.vertical,
         padding: EdgeInsets.all(28),
