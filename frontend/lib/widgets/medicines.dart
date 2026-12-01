@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/widgets/dailyMed.dart';
+import 'package:frontend/widgets/allMedication.dart';
 import 'package:frontend/shared.dart';
 
 class Medicines extends StatefulWidget {
@@ -12,20 +13,81 @@ State<Medicines> createState() => _MedicinesState();
 
 class _MedicinesState extends State<Medicines>{
   bool search = true;
+  bool todaySchedule = true; 
   @override  
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: SharedColors.whitegeneral,
-      body:ListView(
-        scrollDirection: Axis.vertical,
-        padding: EdgeInsets.all(28),
+      body:Column(
         children: [
-            upBar,
-            SizedBox(height: 20,),
-            Visibility(visible: !search,child: searchField)
+          Padding(
+            padding: EdgeInsets.fromLTRB(20, 28, 20, 0),
+            child: Column(
+              children: [
+                upBar,
+                SizedBox(height: 20,),
+                Visibility(visible: !search,child: Padding(
+                  padding: EdgeInsets.only(bottom: 16),
+                  child: searchField,
+                )),
+                switchBar,
+              ],
+            ),
+          ),
+          Expanded(
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                Visibility(visible: todaySchedule,maintainState: true,child: DailyMedicines()),
+                Visibility(visible: !todaySchedule,maintainState: true,child: AllMedications()),
+              ],
+            ),
+          ),
         ],
       )
     );
+  }
+
+  Widget get switchBar => Container(
+    padding: EdgeInsets.all(4),
+    decoration: BoxDecoration(
+      color: const Color.fromARGB(255, 236, 236, 239),
+      borderRadius: BorderRadius.circular(26),
+    ),
+    child: Row(children: [
+      switchItem("Today's schedule", true),
+      switchItem("All medications (${allMedicinesData.length})", false),
+    ],),
+  );
+
+  Widget switchItem(String title,bool isToday) {
+    bool selected = todaySchedule == isToday;
+    return Expanded(child: GestureDetector(
+      onTap: (){setState(() {
+        todaySchedule = isToday;
+      });},
+      child: Container(
+        alignment: Alignment.center,
+        padding: EdgeInsets.symmetric(vertical: 12),
+        decoration: BoxDecoration(
+          color: selected ? SharedColors.whitspecial : Colors.transparent,
+          borderRadius: BorderRadius.circular(22),
+          boxShadow: selected ? [
+            BoxShadow(
+              color: Color(0x140F172A),
+              blurRadius: 6,
+              offset: Offset(0, 2),
+            ),
+          ] : [],
+        ),
+        child: Text(title,
+            style: TextStyle(
+              fontSize: 13,
+              fontWeight: FontWeight.w600,
+              color: selected ? SharedColors.red : SharedColors.grey,
+            )),
+      ),
+    ));
   }
   Widget get upBar => Row(children: [
     Column(

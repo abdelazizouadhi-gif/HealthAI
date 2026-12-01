@@ -22,15 +22,15 @@ class _DailyMedicinesState extends State<DailyMedicines> {
 
   
   Color chooseColor(int i,List<Map> medicinesdata){
-    if(medicinesdata[i]['status'] == 'Taken') return const Color.fromARGB(255, 119, 201, 161);
-    if(medicinesdata[i]['status'] == 'Missed') return const Color.fromARGB(255, 231, 118, 110);
-    return const Color.fromARGB(255, 186, 186, 186);
+    if(medicinesdata[i]['status'] == 'Taken') return const Color.fromARGB(255, 232, 245, 238);
+    if(medicinesdata[i]['status'] == 'Missed') return const Color.fromARGB(255, 251, 233, 236);
+    return const Color.fromARGB(255, 238, 238, 240);
   }
 
   Color chooseMain(int i,List<Map> medicinesdata){
-    if(medicinesdata[i]['status'] == 'Taken') return const Color.fromARGB(255, 9, 89, 50);
-    if(medicinesdata[i]['status'] == 'Missed') return  SharedColors.redMore;
-    return const Color.fromARGB(255, 82, 82, 82);
+    if(medicinesdata[i]['status'] == 'Taken') return const Color.fromARGB(255, 46, 157, 104);
+    if(medicinesdata[i]['status'] == 'Missed') return  SharedColors.red;
+    return const Color.fromARGB(255, 74, 74, 82);
   }
 
   @override   
@@ -39,18 +39,18 @@ class _DailyMedicinesState extends State<DailyMedicines> {
        backgroundColor: SharedColors.whitegeneral,
        body: ListView(
         scrollDirection: Axis.vertical,
-        padding: EdgeInsets.all(28),
+        padding: EdgeInsets.all(20),
         children: [
           morningText,
-          SizedBox(height: 25,),
+          SizedBox(height: 10,),
           medicinesContainer(medicinesdataM),
-          SizedBox(height: 45,),
+          SizedBox(height: 26,),
           afterNoonText,
-          SizedBox(height: 25,),
+          SizedBox(height: 10,),
           medicinesContainer(medicinesdataA),
-          SizedBox(height: 45,),
+          SizedBox(height: 26,),
           eveningText,
-          SizedBox(height: 25,),
+          SizedBox(height: 10,),
           medicinesContainer(medicinesdataE)
 
         ],
@@ -58,14 +58,14 @@ class _DailyMedicinesState extends State<DailyMedicines> {
     );
   }
 
-Widget get morningText => Text("MORNING",style:TextStyle(fontSize: 18,color:SharedColors.grey,fontWeight: FontWeight.w600),);
-Widget get afterNoonText => Text("AFTERNOON",style:TextStyle(fontSize: 18,color:SharedColors.grey,fontWeight: FontWeight.w600),);
-Widget get eveningText => Text("EVENING",style:TextStyle(fontSize: 18,color:SharedColors.grey,fontWeight: FontWeight.w600),);
+Widget get morningText => Text("MORNING",style:TextStyle(fontSize: 13,color:SharedColors.grey,fontWeight: FontWeight.w600),);
+Widget get afterNoonText => Text("AFTERNOON",style:TextStyle(fontSize: 13,color:SharedColors.grey,fontWeight: FontWeight.w600),);
+Widget get eveningText => Text("EVENING",style:TextStyle(fontSize: 13,color:SharedColors.grey,fontWeight: FontWeight.w600),);
 
-Widget  medicinesContainer(List<Map> medicinesdata) => Container(padding: EdgeInsets.all(25),
+Widget  medicinesContainer(List<Map> medicinesdata) => Container(padding: EdgeInsets.all(18),
                                   decoration: BoxDecoration(
                                     color: SharedColors.whitspecial,
-                                    borderRadius: BorderRadius.all(Radius.circular(26)),
+                                    borderRadius: BorderRadius.all(Radius.circular(24)),
                                     boxShadow: [
                                              BoxShadow(
                                                color: Color(0x0A0F172A), 
@@ -99,15 +99,15 @@ Widget  medicinesContainer(List<Map> medicinesdata) => Container(padding: EdgeIn
                                            Row(children: [
                                            Container(
                                             alignment: Alignment.center,
-                                            height: 35,
-                                            width: 35,
+                                            height: 44,
+                                            width: 44,
                                             decoration: BoxDecoration(
                                             color: chooseColor(i,medicinesdata),
                                             borderRadius: BorderRadius.all(Radius.circular(60)),
                                             ),
                                             child:Icon(LucideIcons.pill,color: chooseMain(i,medicinesdata),)
                                             ),
-                                            SizedBox(width: 15,),
+                                            SizedBox(width: 14,),
                                             Column(crossAxisAlignment: CrossAxisAlignment.start,children: [
                                                  Row(children: [
                                                    Text(medicinesdata[i]['name'],
@@ -116,34 +116,34 @@ Widget  medicinesContainer(List<Map> medicinesdata) => Container(padding: EdgeIn
                                                        fontWeight: FontWeight(600),
                                                        color: SharedColors.black
                                                       )),
-                                                    Text(" ${medicinesdata[i]['dosage']} ${medicinesdata[i]['unit']}",
+                                                    Text(" · ${medicinesdata[i]['dosage']} ${medicinesdata[i]['unit']}",
                                                        style:TextStyle(
                                                         fontSize: 16,
                                                         fontWeight: FontWeight(400),
-                                                        color: const Color.fromARGB(255, 101, 95, 96)
+                                                        color: SharedColors.grey
                                                        ))
                                                 
                                                  ],),
-                                                 SizedBox(height: 5,),
+                                                 SizedBox(height: 4,),
                                                Row(children: [
                                                 Text(medicinesdata[i]['day_time'],
                                                  style: TextStyle(
-                                                fontSize: 14,
-                                                fontWeight: FontWeight(300),
-                                                color: const Color.fromARGB(255, 101, 95, 96)
+                                                fontSize: 13,
+                                                fontWeight: FontWeight(400),
+                                                color: SharedColors.grey
                                                ),),
-                                               SizedBox(width: 10,),
+                                               SizedBox(width: 8,),
                                                Container(
-                                                padding: EdgeInsets.all(4),
+                                                padding: EdgeInsets.all(3),
                                                 decoration: BoxDecoration(
-                                                  borderRadius: BorderRadius.circular(18),
+                                                  borderRadius: BorderRadius.circular(8),
                                                   color : chooseColor(i,medicinesdata)
                                                 ),
                                         
                                                 child: Text(medicinesdata[i]['status'],
                                                             style:TextStyle(
-                                                             fontSize: 10,
-                                                            fontWeight: FontWeight.w700,
+                                                             fontSize: 11,
+                                                            fontWeight: FontWeight.w600,
                                                            color: chooseMain(i,medicinesdata)
                                                             )),
                                                )
@@ -162,23 +162,23 @@ Widget  medicinesContainer(List<Map> medicinesdata) => Container(padding: EdgeIn
                                             child:Row(
                                               children: [
                                               Icon(Icons.done,color: Colors.white,),
-                                              SizedBox(width: 2,),
-                                              Text('Mark as Taken',style: TextStyle(fontSize: 12,fontWeight: FontWeight(600),
+                                              SizedBox(width: 6,),
+                                              Text('Mark as Taken',style: TextStyle(fontSize: 13,fontWeight: FontWeight(600),
                                               color: Colors.white),),
                                               ],
                                             ))),
                                             Visibility(visible: (medicinesdata[i]['status'] == 'Taken') ? true:false,child:Container(
-                                              height: 35,
-                                              width: 35,
+                                              height: 38,
+                                              width: 38,
                                               decoration: BoxDecoration(
                                                 borderRadius: BorderRadius.circular(60),
-                                                color : SharedColors.green
+                                                color : SharedColors.greenless
                                               ),
-                                              child: Icon(Icons.done,color:Colors.white),)),
+                                              child: Icon(Icons.done,color:SharedColors.green),)),
                                           ],),  
                                           if(i != medicinesdata.length -1 )
-                                           Divider(color:Color.fromARGB(203, 229, 229, 236),
-                                                 thickness: 1.4,height: 30,),
+                                           Divider(color:Color.fromARGB(255, 238, 238, 242),
+                                                 thickness: 1,height: 28,),
                                          ],)
 
                                     ],
