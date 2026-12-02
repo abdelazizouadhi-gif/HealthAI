@@ -1,8 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/shared.dart';
+import 'package:frontend/widgets/Navigation.dart';
 
-class Loginpage extends StatelessWidget {
-  const Loginpage({super.key});
+
+
+class LogInPage extends StatefulWidget {
+  LogInPage({super.key});
+
+  @override
+  State<LogInPage> createState() => _LogInPageState();
+}
+
+class _LogInPageState extends State<LogInPage> {
+   final TextEditingController _email = TextEditingController();
+   final TextEditingController _password = TextEditingController();
+
 
   @override
   Widget build(BuildContext context) {
@@ -10,7 +22,7 @@ class Loginpage extends StatelessWidget {
       body: SingleChildScrollView(
         child: Padding(
           padding: EdgeInsets.all(28),
-          child: Column(
+          child:  Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Row(
@@ -63,6 +75,7 @@ class Loginpage extends StatelessWidget {
               SizedBox(height: 10),
         
               TextFormField(
+                controller: _email,
                 decoration: InputDecoration(
                   contentPadding: EdgeInsets.all(20),
                   isDense: true,
@@ -89,6 +102,7 @@ class Loginpage extends StatelessWidget {
               SizedBox(height: 10),
         
               TextFormField(
+                controller: _password,
                 decoration: InputDecoration(
                   contentPadding: EdgeInsets.all(20),
                   isDense: true,
@@ -156,11 +170,13 @@ class Loginpage extends StatelessWidget {
                       borderRadius: BorderRadius.circular(30),
                       border: Border.all(width: 1, color: Colors.grey),
                     ),
-                    child: Row(
+                    child:  GestureDetector(onTap:(){
+                       Navigator.push(context,MaterialPageRoute(builder: (_) => Navigation()));
+                    },child: Row(
                       children: [
                     Image.asset('images/google.webp',height: 30,width: 30,),
                         Text(
-                          "  Google",
+                          "Google",
                           style: TextStyle(
                             fontSize: 19,
                             fontWeight: FontWeight.bold,
@@ -168,7 +184,7 @@ class Loginpage extends StatelessWidget {
                           ),
                         ),
                       ],
-                    ),
+                    ),)
                   ),
                   Container(
                     padding: EdgeInsets.symmetric(horizontal: 40),
@@ -178,7 +194,9 @@ class Loginpage extends StatelessWidget {
                       borderRadius: BorderRadius.circular(30),
                       border: Border.all(width: 1, color: Colors.grey),
                     ),
-                    child: Row(
+                    child: GestureDetector(onTap:(){
+                      Navigator.push(context,MaterialPageRoute(builder: (_) => Navigation()));
+                    },child: Row(
                       children: [
                         Icon(Icons.apple, size: 40),
                         Text(
@@ -190,7 +208,7 @@ class Loginpage extends StatelessWidget {
                           ),
                         ),
                       ],
-                    ),
+                    ),)
                   ),
                 ],
               ),
