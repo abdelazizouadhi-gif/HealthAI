@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/shared.dart';
-
+import 'package:lucide_icons_lite/lucide_icons_lite.dart';
 
 class Profile extends StatefulWidget {
  const  Profile({super.key});
@@ -171,7 +171,7 @@ Widget get personalInfoContainer => Container(alignment: Alignment.center
                                     color: const Color.fromARGB(255, 217, 217, 223),
                                     borderRadius: BorderRadius.all(Radius.circular(60)),
                                   ),
-                                  child:Icon(Icons.person_rounded,color: Colors.black,)
+                                  child:Icon(Icons.person_outline,color: Colors.black,)
                                        ),
                                   title: Text('Acount Details & Edit',
                                                style:TextStyle(
@@ -192,7 +192,7 @@ Widget get personalInfoContainer => Container(alignment: Alignment.center
                                     color: const Color.fromARGB(255, 217, 217, 223),
                                     borderRadius: BorderRadius.all(Radius.circular(60)),
                                   ),
-                                  child:Icon(Icons.person_rounded,color: Colors.black,)
+                                  child:Icon(LucideIcons.keyRound,color: Colors.black,)
                                        ),
                                   title: Text('Password & Security',
                                                style:TextStyle(
@@ -242,7 +242,7 @@ Widget get prefrencesContainer => Container(alignment: Alignment.center
                                     color: const Color.fromARGB(255, 217, 217, 223),
                                     borderRadius: BorderRadius.all(Radius.circular(60)),
                                   ),
-                                  child:Icon(Icons.person_rounded,color: Colors.black,)
+                                  child:Icon(LucideIcons.scale,color: Colors.black,)
                                        ),
                                   title: Text('Weight',
                                                style:TextStyle(
@@ -271,7 +271,7 @@ Widget get prefrencesContainer => Container(alignment: Alignment.center
                                     color: const Color.fromARGB(255, 217, 217, 223),
                                     borderRadius: BorderRadius.all(Radius.circular(60)),
                                   ),
-                                  child:Icon(Icons.person_rounded,color: Colors.black,)
+                                  child:Icon(LucideIcons.droplet,color: Colors.black,)
                                        ),
                                   title: Text('Blood glucose',
                                                style:TextStyle(
@@ -300,7 +300,7 @@ Widget get prefrencesContainer => Container(alignment: Alignment.center
                                     color: const Color.fromARGB(255, 217, 217, 223),
                                     borderRadius: BorderRadius.all(Radius.circular(60)),
                                   ),
-                                  child:Icon(Icons.person_rounded,color: Colors.black,)
+                                  child:Icon(LucideIcons.heartPulse,color: Colors.black,)
                                        ),
                                   title: Text('Blood pressure',
                                                style:TextStyle(
@@ -329,7 +329,7 @@ Widget get prefrencesContainer => Container(alignment: Alignment.center
                                     color: const Color.fromARGB(255, 217, 217, 223),
                                     borderRadius: BorderRadius.all(Radius.circular(60)),
                                   ),
-                                  child:Icon(Icons.person_rounded,color: Colors.black,)
+                                  child:Icon(LucideIcons.activity,color: Colors.black,)
                                        ),
                                   title: Text('Heart rate',
                                                style:TextStyle(
@@ -385,7 +385,7 @@ Widget get aiPrefrencesContainer => Container(alignment: Alignment.center
                                     color: const Color.fromARGB(255, 217, 217, 223),
                                     borderRadius: BorderRadius.all(Radius.circular(60)),
                                   ),
-                                  child:Icon(Icons.person_rounded,color: Colors.black,)
+                                  child:Icon(LucideIcons.pill,color: Colors.black,)
                                        ),
                                   title: Text('Medications & Dose history',
                                                style:TextStyle(
@@ -410,7 +410,7 @@ Widget get aiPrefrencesContainer => Container(alignment: Alignment.center
                                     color: const Color.fromARGB(255, 217, 217, 223),
                                     borderRadius: BorderRadius.all(Radius.circular(60)),
                                   ),
-                                  child:Icon(Icons.person_rounded,color: Colors.black,)
+                                  child:Icon(LucideIcons.scale,color: Colors.black,)
                                        ),
                                   title: Text('Weight',
                                                style:TextStyle(
@@ -439,7 +439,7 @@ Widget get aiPrefrencesContainer => Container(alignment: Alignment.center
                                     color: const Color.fromARGB(255, 217, 217, 223),
                                     borderRadius: BorderRadius.all(Radius.circular(60)),
                                   ),
-                                  child:Icon(Icons.person_rounded,color: Colors.black,)
+                                  child:Icon(LucideIcons.droplet,color: Colors.black,)
                                        ),
                                   title: Text('Blood glucose',
                                                style:TextStyle(
@@ -468,7 +468,7 @@ Widget get aiPrefrencesContainer => Container(alignment: Alignment.center
                                     color: const Color.fromARGB(255, 217, 217, 223),
                                     borderRadius: BorderRadius.all(Radius.circular(60)),
                                   ),
-                                  child:Icon(Icons.person_rounded,color: Colors.black,)
+                                  child:Icon(LucideIcons.heartPulse,color: Colors.black,)
                                        ),
                                   title: Text('Blood pressure',
                                                style:TextStyle(
@@ -497,7 +497,7 @@ Widget get aiPrefrencesContainer => Container(alignment: Alignment.center
                                     color: const Color.fromARGB(255, 217, 217, 223),
                                     borderRadius: BorderRadius.all(Radius.circular(60)),
                                   ),
-                                  child:Icon(Icons.person_rounded,color: Colors.black,)
+                                  child:Icon(LucideIcons.activity,color: Colors.black,)
                                        ),
                                   title: Text('Heart rate',
                                                style:TextStyle(
@@ -552,7 +552,7 @@ Widget get notificationsContainer => Container(alignment: Alignment.center
                                     color: const Color.fromARGB(255, 217, 217, 223),
                                     borderRadius: BorderRadius.all(Radius.circular(60)),
                                   ),
-                                  child:Icon(Icons.notifications_none,color: Colors.black,)
+                                  child:Icon(LucideIcons.bell,color: Colors.black,)
                                        ),
                                   title: Text('Medications reminders',
                                                style:TextStyle(
@@ -605,7 +605,7 @@ Widget get privacyContainer => Container(alignment: Alignment.center
                                     color: const Color.fromARGB(255, 217, 217, 223),
                                     borderRadius: BorderRadius.all(Radius.circular(60)),
                                   ),
-                                  child:Icon(Icons.person_rounded,color: Colors.black,)
+                                  child:Icon(LucideIcons.shieldCheck,color: Colors.black,)
                                        ),
                                   title: Text('Privacy policy ',
                                                style:TextStyle(
@@ -647,7 +647,7 @@ Widget get privacyContainer => Container(alignment: Alignment.center
                                     color: const Color.fromARGB(255, 217, 217, 223),
                                     borderRadius: BorderRadius.all(Radius.circular(60)),
                                   ),
-                                  child:Icon(Icons.person_rounded,color: Colors.black,)
+                                  child:Icon(LucideIcons.fileText,color: Colors.black,)
                                        ),
                                   
                                   title: Text('Medical disclaimer',

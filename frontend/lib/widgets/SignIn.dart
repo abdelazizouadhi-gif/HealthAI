@@ -134,7 +134,7 @@ class _SignInPageState extends State<SignInPage> {
                 decoration: InputDecoration(
                   contentPadding: EdgeInsets.all(20),
                   isDense: true,
-                  prefixIcon: Icon(Icons.auto_awesome,size: 25,),
+                  prefixIcon: Icon(Icons.mail_outline,size: 25,),
                   prefixIconConstraints: BoxConstraints(
                     minWidth: 60,
                   ),

@@ -2,11 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:lucide_icons_lite/lucide_icons_lite.dart';
 import 'package:frontend/shared.dart';
 import 'package:frontend/widgets/profile.dart';
-// TODO: import the other screens when they are ready
-// import 'package:frontend/widgets/home.dart';
 import 'package:frontend/widgets/medicines.dart';
-// import 'package:frontend/widgets/ai_assistant.dart';
-// import 'package:frontend/widgets/analytics.dart';
+import 'package:frontend/widgets/HomePage.dart';
+
 
 class Navigation extends StatefulWidget {
   const Navigation({super.key});
@@ -22,8 +20,7 @@ class _NavigationState extends State<Navigation> {
 
   final List<Widget> screens = [
     
-    const Center(child: Text('Home')), // remove this line when Home is ready
-
+    const HomePage(),
   
     Medicines() ,
 
