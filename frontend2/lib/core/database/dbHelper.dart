@@ -1,7 +1,7 @@
 import 'package:path/path.dart';
 import 'package:sqflite/sqflite.dart';
-import 'package:flutter/material.dart';
-import 'package:frontend2/core/database/dbTables.dart';
+import 'package:frontend2/features/medicines/data/dbMedicines.dart';
+import 'package:frontend2/core/database/dbBaseTable.dart';
 
 class DbHelper {
   static const _db_name  = "Health_db";
