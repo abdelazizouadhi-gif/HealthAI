@@ -83,6 +83,39 @@ class MeasurementsTable extends DbBaseTable {
                                 note text)
                             ''';
   
+  Future<List<Map<String, dynamic>>> getRecordsBetweenDates(
+    String startDate,
+    String endDate,
+  ) async {
+    final db = await DbHelper.getDatabase();
+    return db.query(
+      table_name,
+      where: 'date >= ? AND date < ?',
+      whereArgs: [startDate, endDate],
+    );
+  }
+
+  Future<Map<String, Map<String, dynamic>>> getLatestRecordsByType() async {
+    final records = await getRecords();
+    records.sort((a, b) {
+      final dateComparison = (b['date'] ?? '').toString().compareTo(
+        (a['date'] ?? '').toString(),
+      );
+      if (dateComparison != 0) {
+        return dateComparison;
+      }
+      return (b['id'] as int? ?? 0).compareTo(a['id'] as int? ?? 0);
+    });
+
+    final latestRecords = <String, Map<String, dynamic>>{};
+    for (final record in records) {
+      final type = record['mea_type']?.toString();
+      if (type != null && type.isNotEmpty) {
+        latestRecords.putIfAbsent(type, () => record);
+      }
+    }
+    return latestRecords;
+  }
 
 }
 

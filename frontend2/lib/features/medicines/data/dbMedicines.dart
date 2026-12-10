@@ -74,4 +74,21 @@ class MedicinesTimeTable extends DbBaseTable {
       return data;
   }
 
+  Future<List<Map<String, dynamic>>> getMedicinesByDateAndStatus(
+    String date,
+    String status,
+  ) async {
+    final db = await DbHelper.getDatabase();
+    return db.rawQuery(
+      '''
+      SELECT medicines.*, medicines_time.id AS time_id,
+             medicines_time.date, medicines_time.hour,
+             medicines_time.am_or_pm, medicines_time.status
+      FROM medicines_time
+      INNER JOIN medicines ON medicines.id = medicines_time.med_id
+      WHERE medicines_time.date = ? AND LOWER(medicines_time.status) = LOWER(?)
+      ''',
+      [date, status],
+    );
+  }
 }
